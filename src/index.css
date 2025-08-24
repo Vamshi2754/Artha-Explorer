@@ -8,47 +8,54 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Arthachain Explorer Light Theme */
-    --background: 220 13% 95%;
-    --foreground: 224 71.4% 4.1%;
+    /* Arthachain Explorer Light Theme - New Color Palette */
+    --background: 45 25% 94%;
+    --foreground: 120 15% 8%;
 
     --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
+    --card-foreground: 120 15% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
+    --popover-foreground: 120 15% 8%;
 
-    --primary: 262 83% 58%;
-    --primary-foreground: 210 20% 98%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
+    --secondary: 45 25% 85%;
+    --secondary-foreground: 120 15% 15%;
 
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
+    --muted: 45 25% 88%;
+    --muted-foreground: 45 15% 45%;
 
-    --accent: 188 94% 68%;
-    --accent-foreground: 220.9 39.3% 11%;
+    --accent: 75 60% 75%;
+    --accent-foreground: 120 15% 15%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --success: 142 76% 36%;
-    --success-foreground: 210 20% 98%;
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 220.9 39.3% 11%;
+    --warning: 25 95% 53%;
+    --warning-foreground: 120 15% 8%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 262 83% 58%;
+    --border: 45 25% 82%;
+    --input: 45 25% 82%;
+    --ring: 160 84% 39%;
 
     --radius: 0.75rem;
 
+    /* New Color Palette Variables */
+    --emerald-green: 160 84% 39%;
+    --wasabi: 75 60% 75%;
+    --creased-khaki: 45 25% 75%;
+    --egyptian-earth: 25 95% 53%;
+    --noir-de-vigne: 120 15% 8%;
+
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%) 0%, hsl(188 94% 68%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(220 13% 98%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(262 83% 58% / 0.1) 0%, hsl(188 94% 68% / 0.05) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(160 84% 39%) 0%, hsl(75 60% 75%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(45 25% 95%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(160 84% 39% / 0.15) 0%, hsl(75 60% 75% / 0.1) 100%);
 
     /* Shadows */
     --shadow-card: 0 4px 6px -1px hsl(220 13% 91% / 0.1), 0 2px 4px -1px hsl(220 13% 91% / 0.06);
@@ -76,45 +83,45 @@ All colors MUST be HSL.
   }
 
   .dark {
-    /* Arthachain Explorer Dark Theme */
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
+    /* Arthachain Explorer Dark Theme - New Color Palette */
+    --background: 120 15% 8%;
+    --foreground: 45 25% 94%;
 
-    --card: 224 71.4% 6%;
-    --card-foreground: 210 20% 98%;
+    --card: 120 15% 12%;
+    --card-foreground: 45 25% 94%;
 
-    --popover: 224 71.4% 6%;
-    --popover-foreground: 210 20% 98%;
+    --popover: 120 15% 12%;
+    --popover-foreground: 45 25% 94%;
 
-    --primary: 262 83% 58%;
-    --primary-foreground: 210 20% 98%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
+    --secondary: 120 15% 18%;
+    --secondary-foreground: 45 25% 85%;
 
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
+    --muted: 120 15% 18%;
+    --muted-foreground: 45 15% 65%;
 
-    --accent: 188 94% 68%;
-    --accent-foreground: 224 71.4% 4.1%;
+    --accent: 75 60% 65%;
+    --accent-foreground: 120 15% 8%;
 
-    --destructive: 0 72.2% 50.6%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --success: 142 76% 36%;
-    --success-foreground: 210 20% 98%;
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 224 71.4% 4.1%;
+    --warning: 25 95% 53%;
+    --warning-foreground: 120 15% 8%;
 
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 262 83% 58%;
+    --border: 120 15% 18%;
+    --input: 120 15% 18%;
+    --ring: 160 84% 39%;
 
     /* Dark theme gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%) 0%, hsl(188 94% 68%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(224 71.4% 6%) 0%, hsl(215 27.9% 16.9%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(262 83% 58% / 0.2) 0%, hsl(188 94% 68% / 0.1) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(160 84% 39%) 0%, hsl(75 60% 65%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(120 15% 12%) 0%, hsl(120 15% 18%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(160 84% 39% / 0.25) 0%, hsl(75 60% 65% / 0.15) 100%);
 
     /* Dark theme shadows */
     --shadow-card: 0 4px 6px -1px hsl(224 71.4% 4.1% / 0.3), 0 2px 4px -1px hsl(224 71.4% 4.1% / 0.2);
@@ -185,17 +192,17 @@ All colors MUST be HSL.
     @apply bg-warning text-warning-foreground;
   }
 
-  /* Data table styling */
+  /* Data table styling - Responsive */
   .data-table {
-    @apply w-full border-collapse;
+    @apply w-full border-collapse min-w-full;
   }
   
   .data-table th {
-    @apply border-b px-4 py-3 text-left text-sm font-medium text-muted-foreground;
+    @apply border-b px-2 md:px-4 py-2 md:py-3 text-left text-xs md:text-sm font-medium text-muted-foreground;
   }
   
   .data-table td {
-    @apply border-b px-4 py-3 text-sm;
+    @apply border-b px-2 md:px-4 py-2 md:py-3 text-xs md:text-sm;
   }
   
   .data-table tr:hover {
@@ -204,16 +211,16 @@ All colors MUST be HSL.
 
   /* Hash display styling */
   .hash-display {
-    @apply font-mono text-sm break-all;
+    @apply font-mono text-xs md:text-sm break-all;
   }
   
   .hash-short {
-    @apply font-mono text-sm;
+    @apply font-mono text-xs md:text-sm;
   }
 
-  /* Stat card styling */
+  /* Stat card styling - Responsive */
   .stat-card {
-    @apply bg-gradient-card p-6 rounded-lg shadow-card hover:shadow-hover transition-smooth;
+    @apply bg-gradient-card p-4 md:p-6 rounded-lg shadow-card hover:shadow-hover transition-smooth;
   }
 
   /* Navigation link styling */
@@ -225,8 +232,25 @@ All colors MUST be HSL.
     @apply text-primary font-medium;
   }
 
-  /* Search bar styling */
+  /* Search bar styling - Responsive */
   .search-bar {
-    @apply w-full px-4 py-3 rounded-lg border bg-background/50 backdrop-blur-sm;
+    @apply w-full px-3 md:px-4 py-2 md:py-3 rounded-lg border bg-background/50 backdrop-blur-sm text-sm md:text-base;
+  }
+
+  /* Scrollbar hiding utility */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Responsive utilities */
+  @media (max-width: 768px) {
+    .container {
+      @apply px-3;
+    }
   }
 }

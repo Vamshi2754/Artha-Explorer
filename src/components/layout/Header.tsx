@@ -1,127 +1,160 @@
-import { Search, Moon, Sun, ChevronDown } from "lucide-react";
+import { Search, Moon, Sun, Menu, X } from "lucide-react";
 import { useState } from "react";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { 
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Link, useNavigate } from "react-router-dom";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Link, useLocation } from "react-router-dom";
 
 const Header = () => {
-  const [isDark, setIsDark] = useState(true);
-  const [selectedNetwork, setSelectedNetwork] = useState("Mainnet");
-  const [searchValue, setSearchValue] = useState("");
-  const navigate = useNavigate();
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [network, setNetwork] = useState("mainnet");
+  const location = useLocation();
 
   const toggleTheme = () => {
-    setIsDark(!isDark);
-    document.documentElement.classList.toggle("dark");
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+    document.documentElement.classList.toggle("dark", newTheme === "dark");
   };
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!searchValue.trim()) return;
-    
-    // Intelligent search routing based on input pattern
-    const value = searchValue.trim();
-    
-    // Transaction hash (64 chars hex) or version (number)
-    if (/^0x[a-fA-F0-9]{64}$/.test(value) || /^\d+$/.test(value)) {
-      navigate(`/txn/${value}`);
-    }
-    // Block height (number) or hash
-    else if (/^[0-9]+$/.test(value) || /^0x[a-fA-F0-9]+$/.test(value)) {
-      navigate(`/block/${value}`);
-    }
-    // Account address (starts with 0x)
-    else if (/^0x[a-fA-F0-9]{1,64}$/.test(value)) {
-      navigate(`/account/${value}`);
-    }
-    // Default to transaction search
-    else {
-      navigate(`/txn/${value}`);
-    }
-    
-    setSearchValue("");
-  };
-
-  const networks = [
-    { name: "Mainnet", status: "active" },
-    { name: "Testnet", status: "active" },
-    { name: "Devnet", status: "active" }
+  const navLinks = [
+    { href: "/transactions", label: "Transactions" },
+    { href: "/blocks", label: "Blocks" },
+    { href: "/validators", label: "Validators" },
+    { href: "/tokens", label: "Tokens" },
   ];
 
   return (
-    <header className="border-b bg-card/50 backdrop-blur-lg sticky top-0 z-50">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">A</span>
-            </div>
-            <span className="font-bold text-xl">Arthachain</span>
-          </Link>
-
-          {/* Search Bar */}
-          <div className="flex-1 max-w-2xl mx-8">
-            <form onSubmit={handleSearch} className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-              <Input
-                placeholder="Search by txn hash, block, address..."
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value)}
-                className="search-bar pl-10 pr-4"
-              />
-            </form>
+    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+      <div className="container mx-auto px-4 h-14 md:h-16 flex items-center justify-between">
+        {/* Logo */}
+        <Link to="/" className="flex items-center space-x-2 md:space-x-3">
+          <div className="w-7 h-7 md:w-8 md:h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
+            <span className="text-white font-bold text-xs md:text-sm">A</span>
           </div>
+          <span className="font-bold text-lg md:text-xl hidden sm:block">Arthachain</span>
+        </Link>
 
-          {/* Navigation & Controls */}
-          <div className="flex items-center gap-4">
-            {/* Network Selector */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="gap-2">
-                  <div className="w-2 h-2 bg-success rounded-full"></div>
-                  {selectedNetwork}
-                  <ChevronDown className="w-4 h-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                {networks.map((network) => (
-                  <DropdownMenuItem
-                    key={network.name}
-                    onClick={() => setSelectedNetwork(network.name)}
-                    className="gap-2"
-                  >
-                    <div className="w-2 h-2 bg-success rounded-full"></div>
-                    {network.name}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            {/* Navigation Links */}
-            <nav className="hidden md:flex items-center gap-6">
-              <Link to="/transactions" className="nav-link">Transactions</Link>
-              <Link to="/blocks" className="nav-link">Blocks</Link>
-              <Link to="/validators" className="nav-link">Validators</Link>
-              <Link to="/tokens" className="nav-link">Tokens</Link>
-            </nav>
-
-            {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleTheme}
-              className="w-9 h-9 p-0"
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center space-x-6">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              className={`nav-link text-sm ${location.pathname === link.href ? "active" : ""}`}
             >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </Button>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Search Bar */}
+        <div className="hidden xl:flex items-center flex-1 max-w-md mx-6">
+          <div className="relative w-full">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+            <Input
+              placeholder="Search transactions, blocks, addresses..."
+              className="pl-10 bg-background/50 h-9"
+            />
           </div>
+        </div>
+
+        {/* Controls */}
+        <div className="flex items-center space-x-2 md:space-x-3">
+          {/* Network Selector */}
+          <Select value={network} onValueChange={setNetwork}>
+            <SelectTrigger className="w-24 md:w-32 h-9 hidden sm:flex text-xs md:text-sm">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="mainnet">Mainnet</SelectItem>
+              <SelectItem value="testnet">Testnet</SelectItem>
+              <SelectItem value="devnet">Devnet</SelectItem>
+            </SelectContent>
+          </Select>
+
+          {/* Theme Toggle */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={toggleTheme}
+            className="hidden sm:flex w-9 h-9 p-0"
+          >
+            {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </Button>
+
+          {/* Mobile Menu */}
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="sm" className="lg:hidden w-9 h-9 p-0">
+                <Menu className="w-4 h-4" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[280px] sm:w-[320px]">
+              <div className="flex flex-col space-y-4 mt-6">
+                {/* Mobile Search */}
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                  <Input
+                    placeholder="Search..."
+                    className="pl-10 h-10"
+                  />
+                </div>
+
+                {/* Mobile Navigation */}
+                <nav className="flex flex-col space-y-1">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      to={link.href}
+                      className={`p-3 rounded-lg transition-colors text-sm ${
+                        location.pathname === link.href
+                          ? "bg-primary text-primary-foreground"
+                          : "hover:bg-muted"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+
+                {/* Mobile Controls */}
+                <div className="pt-4 border-t space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Network</span>
+                    <Select value={network} onValueChange={setNetwork}>
+                      <SelectTrigger className="w-28 h-9 text-xs">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="mainnet">Mainnet</SelectItem>
+                        <SelectItem value="testnet">Testnet</SelectItem>
+                        <SelectItem value="devnet">Devnet</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  
+                  <Button
+                    variant="outline"
+                    onClick={toggleTheme}
+                    className="w-full h-9 text-sm"
+                  >
+                    {theme === "dark" ? (
+                      <>
+                        <Sun className="w-4 h-4 mr-2" />
+                        Light Mode
+                      </>
+                    ) : (
+                      <>
+                        <Moon className="w-4 h-4 mr-2" />
+                        Dark Mode
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>
