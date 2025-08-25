@@ -1,73 +1,97 @@
-# Welcome to your Lovable project
+# Arthachain Explorer
 
-## Project info
+A modern block explorer and analytics platform for Arthachain, a decentralized smart contracts platform.
 
-**URL**: https://lovable.dev/projects/70d240e4-c5af-48de-9c67-f0126df3e781
+## Features
 
-## How can I edit this code?
+- **Block Explorer**: View blocks, transactions, and addresses
+- **Real-time Analytics**: Live network statistics and transaction feed
+- **Copy Functionality**: Copy transaction hashes, block hashes, and contract addresses with notifications
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Modern UI**: Built with shadcn/ui components and Tailwind CSS
 
-There are several ways of editing your application.
+## Technologies Used
 
-**Use Lovable**
+- **Frontend**: React 18 with TypeScript
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui
+- **Routing**: React Router DOM
+- **Charts**: Recharts
+- **Icons**: Lucide React
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/70d240e4-c5af-48de-9c67-f0126df3e781) and start prompting.
+## Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+### Prerequisites
 
-**Use your preferred IDE**
+- Node.js (v16 or higher)
+- npm or yarn
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Installation
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+1. Clone the repository:
+```bash
+git clone https://github.com/Vamshi2754/Artha-Explorer.git
+cd Artha-Explorer
+```
 
-Follow these steps:
+2. Install dependencies:
+```bash
+npm install
+```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+3. Start the development server:
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+4. Open your browser and navigate to `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Available Scripts
 
-**Use GitHub Codespaces**
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Project Structure
 
-## What technologies are used for this project?
+```
+src/
+├── components/          # Reusable UI components
+│   ├── dashboard/      # Dashboard-specific components
+│   ├── layout/         # Layout components (Header, Footer, etc.)
+│   └── ui/            # shadcn/ui components
+├── pages/             # Page components
+├── hooks/             # Custom React hooks
+├── lib/               # Utility functions
+└── assets/            # Static assets (images, etc.)
+```
 
-This project is built with:
+## Features Overview
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Dashboard
+- Live transaction feed
+- Network statistics
+- Real-time analytics
 
-## How can I deploy this project?
+### Block Explorer
+- View block details
+- Transaction lists
+- Gas usage statistics
 
-Simply open [Lovable](https://lovable.dev/projects/70d240e4-c5af-48de-9c67-f0126df3e781) and click on Share -> Publish.
+### Transaction Details
+- Complete transaction information
+- Contract interaction details
+- Copy functionality for addresses and hashes
 
-## Can I connect a custom domain to my Lovable project?
+## Contributing
 
-Yes, you can!
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## License
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+This project is licensed under the MIT License.
