@@ -5,10 +5,13 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Link, useLocation } from "react-router-dom";
+import { NetworkNotification } from "@/components/ui/network-notification";
 
 const Header = () => {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
-  const [network, setNetwork] = useState("mainnet");
+  const [network, setNetwork] = useState("testnet");
+  const [showNetworkNotification, setShowNetworkNotification] = useState(false);
+  const [selectedNetwork, setSelectedNetwork] = useState<"devnet" | "mainnet">("mainnet");
   const location = useLocation();
 
   const toggleTheme = () => {
@@ -17,21 +20,39 @@ const Header = () => {
     document.documentElement.classList.toggle("dark", newTheme === "dark");
   };
 
+  const handleNetworkChange = (newNetwork: string) => {
+    if (newNetwork === "testnet") {
+      setNetwork(newNetwork);
+    } else {
+      // Show notification for mainnet/devnet
+      setSelectedNetwork(newNetwork as "devnet" | "mainnet");
+      setShowNetworkNotification(true);
+    }
+  };
+
   const navLinks = [
     { href: "/transactions", label: "Transactions" },
     { href: "/blocks", label: "Blocks" },
     { href: "/validators", label: "Validators" },
-    { href: "/tokens", label: "Tokens" },
+    { href: "/analytics", label: "Analytics" },
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+    <>
+      <NetworkNotification
+        isVisible={showNetworkNotification}
+        onClose={() => setShowNetworkNotification(false)}
+        networkType={selectedNetwork}
+      />
+      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
       <div className="container mx-auto px-4 h-14 md:h-16 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center space-x-2 md:space-x-3">
-          <div className="w-7 h-7 md:w-8 md:h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-xs md:text-sm">A</span>
-          </div>
+          <img
+            src="/src/assets/images/metallic-icon.png"
+            alt="Arthachain Logo"
+            className="w-7 h-7 md:w-8 md:h-8 object-contain"
+          />
           <span className="font-bold text-lg md:text-xl hidden sm:block">Arthachain</span>
         </Link>
 
@@ -62,7 +83,7 @@ const Header = () => {
         {/* Controls */}
         <div className="flex items-center space-x-2 md:space-x-3">
           {/* Network Selector */}
-          <Select value={network} onValueChange={setNetwork}>
+          <Select value={network} onValueChange={handleNetworkChange}>
             <SelectTrigger className="w-24 md:w-32 h-9 hidden sm:flex text-xs md:text-sm">
               <SelectValue />
             </SelectTrigger>
@@ -107,11 +128,10 @@ const Header = () => {
                     <Link
                       key={link.href}
                       to={link.href}
-                      className={`p-3 rounded-lg transition-colors text-sm ${
-                        location.pathname === link.href
-                          ? "bg-primary text-primary-foreground"
-                          : "hover:bg-muted"
-                      }`}
+                      className={`p-3 rounded-lg transition-colors text-sm ${location.pathname === link.href
+                        ? "bg-primary text-primary-foreground"
+                        : "hover:bg-muted"
+                        }`}
                     >
                       {link.label}
                     </Link>
@@ -122,7 +142,7 @@ const Header = () => {
                 <div className="pt-4 border-t space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Network</span>
-                    <Select value={network} onValueChange={setNetwork}>
+                    <Select value={network} onValueChange={handleNetworkChange}>
                       <SelectTrigger className="w-28 h-9 text-xs">
                         <SelectValue />
                       </SelectTrigger>
@@ -133,7 +153,7 @@ const Header = () => {
                       </SelectContent>
                     </Select>
                   </div>
-                  
+
                   <Button
                     variant="outline"
                     onClick={toggleTheme}
@@ -158,6 +178,7 @@ const Header = () => {
         </div>
       </div>
     </header>
+    </>
   );
 };
 

@@ -5,8 +5,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import Dashboard from "./pages/Dashboard";
+import Analytics from "./pages/Analytics";
 import Transactions from "./pages/Transactions";
 import Blocks from "./pages/Blocks";
+import BlockDetail from "./pages/BlockDetail";
+import TransactionDetail from "./pages/TransactionDetail";
+import Validators from "./pages/Validators";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,13 +24,14 @@ const App = () => (
         <Layout>
           <Routes>
             <Route path="/" element={<Dashboard />} />
+            <Route path="/analytics" element={<Analytics />} />
             <Route path="/transactions" element={<Transactions />} />
             <Route path="/blocks" element={<Blocks />} />
-            {/* TODO: Add detail pages */}
-            <Route path="/txn/:id" element={<div className="container mx-auto px-4 py-8"><h1>Transaction Detail (Coming Soon)</h1></div>} />
-            <Route path="/block/:id" element={<div className="container mx-auto px-4 py-8"><h1>Block Detail (Coming Soon)</h1></div>} />
+            {/* Detail pages */}
+            <Route path="/txn/:version" element={<TransactionDetail />} />
+            <Route path="/block/:blockHeight" element={<BlockDetail />} />
             <Route path="/account/:id" element={<div className="container mx-auto px-4 py-8"><h1>Account Detail (Coming Soon)</h1></div>} />
-            <Route path="/validators" element={<div className="container mx-auto px-4 py-8"><h1>Validators (Coming Soon)</h1></div>} />
+            <Route path="/validators" element={<Validators />} />
             <Route path="/tokens" element={<div className="container mx-auto px-4 py-8"><h1>Tokens (Coming Soon)</h1></div>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
